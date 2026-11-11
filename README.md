@@ -2,14 +2,8 @@
 
 ## Description
 
-**version 1.0**
-
-This program asks the user to input numbers that are tied to a color.
-There are 9 colors to choose from and between those colors are the
-most common types of color clashes. With the users input it goes through
-and checks to see if it matches with any of the common ones. If it does then
-it ouputs what the colors they chose were and what alternate colors they can use.
-If it doesn't find any, then the prorgram says so and ends.
+**version 2.0**
+This program asks the user to input color names in lowercase. It can be any color. It is then checked to see if the color is in a good or bad color combo. If it is, it displays if it is good or bad and the colors that they are. If none are found, it displays that no bad or good color combo were found.
 
 
 ## Developer
@@ -30,49 +24,27 @@ Here is an example of the program running:
 ```
 Inputs:
 
-Donny Martinez
-1
-2
-4
-6
-7
+Donny Gomez
+red
+green
+black
+white
+blue
 
 Output:
 
 Welcome to the Color Clash Checker(CCC).
 We get input on colors you have difficulty seeing and then compute if the colors clash.
-Then recommened different colors based on your specific clash.
-To get started please enter your name:
-Donny Martinez
+To get started please enter your name: Donny Gomez
 
-Hello Donny Martinez. What colors do you struggle to see, choose 5.
-Red(1) Orange(2) Yellow(3) Green(4) Blue(5)
-Purple(6) Black(7) White(8) Grey(9) NA(10)
-If it's less than 5, type in '10'
-1
+Hello Donny Gomez. What colors do you struggle to see(pick 5)?
+If your color has more than one word, put it together. EX: darkgrey
+Type in your color(lowrcase): red
+Type in your color(lowrcase): green
+Type in your color(lowrcase): black
+Type in your color(lowrcase): white
+Type in your color(lowrcase): blue
 
-Red(1) Orange(2) Yellow(3) Green(4) Blue(5)
-Purple(6) Black(7) White(8) Grey(9) NA(10)
-If it's less than 5, type in '10'
-2
-
-Red(1) Orange(2) Yellow(3) Green(4) Blue(5)
-Purple(6) Black(7) White(8) Grey(9) NA(10)
-If it's less than 5, type in '10'
-4
-
-Red(1) Orange(2) Yellow(3) Green(4) Blue(5)
-Purple(6) Black(7) White(8) Grey(9) NA(10)
-If it's less than 5, type in '10'
-6
-
-Red(1) Orange(2) Yellow(3) Green(4) Blue(5)
-Purple(6) Black(7) White(8) Grey(9) NA(10)
-If it's less than 5, type in '10'
-7
-
-Red and Green clash, you could use a Blue and Yellow or Orange and Navy Blue.
-Purple and Black clash, you could use a Lavender and Black or Deep Purple and White.
-
-Thank you for using CCC. Try your new alternative colors next time you need to.
+Good color combo: black and white
+Bad color combo: red and green
 ```
