@@ -1,0 +1,6 @@
+black white
+red cyan
+yellow black
+orange darkgrey
+yellow purple
+grey yellow

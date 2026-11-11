@@ -1,0 +1,11 @@
+red green
+orange blue
+red orange
+yellow white
+cyan limegreen
+limegreen yellow
+teal green
+yellow blue
+blue purple
+navyblue black
+red orange
