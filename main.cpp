@@ -1,206 +1,124 @@
 #include <iostream>
+#include <cmath>
 #include <vector>
 #include <fstream>
 #include <string>
+#include "rgb.h"
 
 using namespace std;
 
 //FUNCTIONS
-void inputColors(vector<string> &colors);
-bool isLwrCase(const string color);
-bool isUnique(string color, vector<string> colors);
-void goodColorCombo(const vector<string>& colors, const vector<string>& goodFileColor);
-void badColorCombo(const vector<string>& colors, const vector<string>& badFileColor);
+bool validColorInput(int r, int g, int b);
+void compareColors(const vector<rgb> &colors, ostream &results);
 
 
 int main()
 {
 
+  int r = 0;
+  int g = 0;
+  int b = 0;
+
+  rgb color;
+
   //opens the files that have the good and bad color combos
-  ifstream goodColors("goodColors.txt");
-  ifstream badColors("badColors.txt");
+  fstream results("results.txt", ios::out);
 
   //gets a list of user colors and stores them for later reference
-  vector<string> colors;
-  
-  //stores the colors from the good and bad color files for later reference
-  vector<string> goodFileColor;
-  vector<string> badFileColor;
-
-  //stores the current color being read from the files
-  string currentColor;
+  vector<rgb> Colors;
 
   //has the user be announed by what they want to be called
   string userName = "";
 
   //checks to see if the files opened correctly
-  if(!(goodColors.is_open()) || !(badColors.is_open()))
+  if(!(results.is_open()))
   {
     cout << "Could not open files." << endl;
+    return 1;
   }
 
   cout << "Welcome to the Color Clash Checker(CCC).\nWe get input on colors you have difficulty seeing and then compute if the colors clash.\nTo get started please enter your name: ";
   getline(cin,userName);
 
-  cout << "\nHello " << userName << ". What colors do you struggle to see(pick 5)?\nIf your color has more than one word, put it together. EX: darkgrey" << endl;
+  cout << "\nHello " << userName << ". What colors do you struggle to see(pick 5)?\nIf you have less than 5 colors, enter 256 on any of the color inputs to break." << endl;
           
   //goes and gets users colors 5 different times
   for (int i = 0; i < 5; i++)
   {
-    inputColors(colors);
+    cout << "Input colors in RGB format (0-255)." << endl;
+    cout << "R: ";
+    cin >> r;
+    cout << "G: ";
+    cin >> g;
+    cout << "B: ";
+    cin >> b;
+    if (!validColorInput(r, g, b))
+    {
+      cout << "Invalid input. Please enter values between 0 and 255." << endl;
+      i--;
+      continue;
+    }
+    //if the user types in any value of 256 it breaks from the loop
+    if(r == 256 || g == 256 || b == 256)
+    {
+      break;
+    }
+    color.setRGB(r, g, b);
+    Colors.push_back(color);
   }
 
+  //function to compare colors and diplays results
+  compareColors(Colors, results);
+
+  //empty space
   cout << "\n";
 
-  //stores the colors from the files into vectors for later reference
-  while (goodColors >> currentColor)
-  {
-    goodFileColor.push_back(currentColor);
-  }
-  while (badColors >> currentColor)
-  {
-    badFileColor.push_back(currentColor);
-  }
-
-  //checks to see if the colors the user inputted are good or bad combos
-  goodColorCombo(colors, goodFileColor);
-
-  cout << "\n";
-
-  badColorCombo(colors, badFileColor);
+  //tells user to where to check results
+  cout << "To check results, go to results.txt!" << endl;
 
 
   return 0;
 }
 
 //FUNCTIONS
-//1) a function that handles a cout and cin statement and stores inside a vector
-void inputColors(vector<string> &colors)
+
+//checks to see if the color is actally between 0-256
+bool validColorInput(int r, int g, int b)
 {
-  string color;
-
-  cout << "Type in your color(lowrcase): ";
-  getline(cin, color);
-  isLwrCase(color);
-  isUnique(color, colors);
-
-  while(!isUnique(color, colors))
-  {
-    cout << "You have already inputted this color. Please try again: ";
-    getline(cin, color);
-    isUnique(color, colors);
-  }
-
-  while(!isLwrCase(color))
-  {
-    cout << "Your input seems to be invalid. Please try again: ";
-    getline(cin, color);
-    isLwrCase(color);
-  }
-
-  if(isUnique(color, colors) && isLwrCase(color))
-  {
-    colors.push_back(color);
-  }
-  
-}
-//2) the colors that are taken in are compared to the two files checking to see if they are good combos or bad combos.
-  //good
-void goodColorCombo(const vector<string> &colors, const vector<string> &goodFileColor)
-{
-  bool foundCombo = false;
-
-  for (size_t i = 0; i + 1 < goodFileColor.size(); i += 2)
-  {
-    bool hasFirstColor = false;
-    bool hasSecondColor = false;
-
-    for (const string& color : colors)
-    {
-      if (color == goodFileColor[i])
-      {
-        hasFirstColor = true;
-      }
-      if (color == goodFileColor[i + 1])
-      {
-        hasSecondColor = true;
-      }
-    }
-
-    if (hasFirstColor && hasSecondColor)
-    {
-      cout << "Good color combo: " << goodFileColor[i] << " and " << goodFileColor[i + 1] << endl;
-      foundCombo = true;
-    }
-  }
-
-  if (!foundCombo)
-  {
-    cout << "No good color combos found in your colors." << endl;
-  }
-}
-
-  //bad
-void badColorCombo(const vector<string> &colors, const vector<string> &badFileColor)
-{
-  bool foundCombo = false;
-
-  for (size_t i = 0; i + 1 < badFileColor.size(); i += 2)
-  {
-    bool hasFirstColor = false;
-    bool hasSecondColor = false;
-
-    for (const string& color : colors)
-    {
-      if (color == badFileColor[i])
-      {
-        hasFirstColor = true;
-      }
-      if (color == badFileColor[i + 1])
-      {
-        hasSecondColor = true;
-      }
-    }
-
-    if (hasFirstColor && hasSecondColor)
-    {
-      cout << "Bad color combo: " << badFileColor[i] << " and " << badFileColor[i + 1] << endl;
-      foundCombo = true;
-    }
-  }
-
-  if (!foundCombo)
-  {
-    cout << "No bad color combos found in your colors." << endl;
-  }
-
-}
-//4) checks to see if they typed a valid input
-bool isLwrCase(const string color)
-{
-  if(color.empty())
+  if (r < 0 || r > 256 || g < 0 || g > 256 || b < 0 || b > 256)
   {
     return false;
   }
-  for (size_t i = 0; i < color.size(); i++)
-  {
-    if (!(color[i] >= 'a' && color[i] <= 'z'))
-    {
-      return false;
-    }
-  }
   return true;
 }
-//5) checks to see if they already have the same color in the vector
-bool isUnique(string newColor, vector<string> colors)
+
+//logic behind the comparision between all colors
+void compareColors(const vector<rgb> &colors, ostream &results)
 {
-  for (string color : colors)
+  for (size_t i = 0; i < colors.size(); i++)
   {
-    if (newColor == color)
+    for (size_t j = i + 1; j < colors.size(); j++)
     {
-      return false;
+      //BT.601 Equation
+      double brightnessI = 0.299 * colors[i].getRed() + 0.587 * colors[i].getGreen() + 0.114 * colors[i].getBlue();
+      double brightnessJ = 0.299 * colors[j].getRed() + 0.587 * colors[j].getGreen() + 0.114 * colors[j].getBlue();
+
+      //Gets absolute value of float after subtracting both.
+      double diff = fabs(brightnessI - brightnessJ);
+
+      results << "Color " << (i + 1) << " vs Color " << (j + 1) << " brightness difference: " << diff << endl;
+
+      if (diff < 25.0)
+      {
+        results << "This is not a good color combo.\n" << endl;
+      }
+      else
+      {
+        results << "This is a good color combo.\n" << endl;
+      }
     }
   }
 
-  return true;
+  results << "Thank you for using CCC!" << endl;
+
 }
